@@ -1301,3 +1301,12 @@ Hallazgos del 26-oct (matutina, 10:30 CDMX): economía en rojo (8 adquisiciones 
   - Revertir: sin acción necesaria (liberación individual de un lead ya avanzado).
 - Cierre del día (hasta 17:56 CDMX): SMS aceptados 1xBet 16,205; Brazino 51,565; Platacard 29,969 (total 97,739, ≈ $2,932 MXN). Fallidos 1,130 / 5,074 / 1,798. Envíos después de las 20:00: 0. Terceros SMS: 0.
 - Conversiones del día: 2 registros de Brazino; 0 depósitos.
+
+## 2026-11-28 10:45 CDMX — Revisión de la mañana (solo diagnóstico, sin cambios de ritmo)
+
+- Estado a las 10:45: Brazino 2,539 aceptados y 4,037 fallidos (61% de fallos desde las 10:00); Platacard 183 intentos, los 183 fallidos (NO ROUTES / Rates not found) y luego sin envíos; 1xBet 0 envíos (96 cancelados por lead_retenido, la retención funciona). 24 trabajadores; cola 73; terceros SMS 0; enlace corto 1.5–2.3 s; healthcheck 503 intermitente (conocido).
+- Hallazgo (dato observado): 4,356 personas de Brazino fallaron ayer; 4,046 (93%) se reintentaron hoy y volvieron a fallar. Solo 8 tuvieron un envío exitoso después. Hay 4,304 personas con 2 o más fallos y 0 envíos exitosos en las tres marcas (3,518 con 3 o más). Por red del error: 72% mccmnc 334334 (México, "Rates not found"), 27% NO ROUTES, ~1% redes de EE. UU. (310xxx). Hipótesis (no confirmada): subconjunto fijo de números sin ruta/tarifa en el proveedor, reintentado cada mañana al abrir la ventana; esto corrige la hipótesis anterior de "ola horaria" y no confirma "números malos" hasta que el proveedor lo valide.
+- Regla de liberación Jubilee/Vivento: 1 lead de vivento liberado; jubilee-v2 0. Frío sigue pausado.
+  - Revertir: sin acción necesaria (liberación individual de un lead que ya avanzó de etapa).
+- Pendiente de autorización de Julen: (a) dejar de reintentar personas con 2+ fallos sin éxito (propuesta: motivo_salida='numero_sin_ruta' o retención), (b) mensaje al proveedor con el desglose por red.
+- Reporte de la rutina matutina (cse_01PVENtxFdxGxojtGeZMTyw1): siguió el formato, solo lectura; su alcance sigue siendo Jubilee/Vivento (borrador desde 9-nov), ROJO esperado.
