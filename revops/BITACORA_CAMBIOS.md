@@ -1310,3 +1310,13 @@ Hallazgos del 26-oct (matutina, 10:30 CDMX): economía en rojo (8 adquisiciones 
   - Revertir: sin acción necesaria (liberación individual de un lead que ya avanzó de etapa).
 - Pendiente de autorización de Julen: (a) dejar de reintentar personas con 2+ fallos sin éxito (propuesta: motivo_salida='numero_sin_ruta' o retención), (b) mensaje al proveedor con el desglose por red.
 - Reporte de la rutina matutina (cse_01PVENtxFdxGxojtGeZMTyw1): siguió el formato, solo lectura; su alcance sigue siendo Jubilee/Vivento (borrador desde 9-nov), ROJO esperado.
+
+## 2026-11-28 17:55–18:05 CDMX — Revisión de la tarde (retención final y cierre del día)
+
+- Cierre del día (hasta 17:56 CDMX): SMS aceptados 1xBet 24, Brazino 19,923, Platacard 26 (total 19,973, ≈ $599 MXN). Fallidos 5 / 4,358 / 185, todos en la mañana (0 fallidos y 0 envíos en la última hora). Cola de despacho 0. Envíos después de las 20:00: 0 hasta el momento de la revisión. Terceros SMS: 0. Conversiones del día: ninguna (0 eventos nuevos).
+- Retención final: 1xbet 26 y platacard-sms-whastsapp 3,829 leads con salientes_sms>=2 marcados pendiente_activacion=true (excluye P-JULEN-TEST; solo import_job_id no nulo). Brazino no se retuvo (81,117 con 2 o más; el tope de frecuencia activo bloquea el tercero); queda a decisión de Julen.
+  - Revertir: `update campana_leads set pendiente_activacion=false where workspace_id='22222222-2222-4222-8222-222222222222' and campana_id in ('1xbet','platacard-sms-whastsapp') and salientes_sms>=2 and pendiente_activacion=true;`
+- Regla de liberación: 1 lead de jubilee-v2 liberado; vivento 0. Frío sigue pausado. Sin acción de reversión necesaria.
+- Latencia: enlace corto 0.7–1.7 s; healthcheck 503/503/200 (intermitente conocido). 24 trabajadores sin cambios.
+- Reporte de la rutina vespertina (cse_01PVENtug3ZCFafggKxmHue7): siguió el formato, solo lectura; alcance viejo (Jubilee/Vivento en borrador desde 9-nov), ROJO esperado. Sus cifras no se contradicen con las mías.
+- Pendiente de autorización de Julen: (a) dejar de reintentar personas con 2+ fallos sin éxito (numero_sin_ruta), (b) mensaje al proveedor con desglose por red, (c) retención de Brazino, (d) mensajes a 1xBet/Brazino para cuadrar conversiones.
