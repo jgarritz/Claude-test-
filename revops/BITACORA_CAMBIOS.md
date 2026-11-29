@@ -1320,3 +1320,11 @@ Hallazgos del 26-oct (matutina, 10:30 CDMX): economía en rojo (8 adquisiciones 
 - Latencia: enlace corto 0.7–1.7 s; healthcheck 503/503/200 (intermitente conocido). 24 trabajadores sin cambios.
 - Reporte de la rutina vespertina (cse_01PVENtug3ZCFafggKxmHue7): siguió el formato, solo lectura; alcance viejo (Jubilee/Vivento en borrador desde 9-nov), ROJO esperado. Sus cifras no se contradicen con las mías.
 - Pendiente de autorización de Julen: (a) dejar de reintentar personas con 2+ fallos sin éxito (numero_sin_ruta), (b) mensaje al proveedor con desglose por red, (c) retención de Brazino, (d) mensajes a 1xBet/Brazino para cuadrar conversiones.
+
+## 2026-11-29 10:45 CDMX — Revisión de la mañana (solo diagnóstico, sin cambios de ritmo)
+
+- Estado a las 10:45: Brazino 8 aceptados y 3,683 fallidos; 1xBet 0 aceptados y 1 fallido; Platacard 0 aceptados y 1 fallido. Cola 99, 24 trabajadores, terceros SMS 0, Jubilee/Vivento 0 envíos en la última hora (frío sigue pausado). Enlace corto 0.4–1.1 s; healthcheck 503/503/200 (intermitente conocido). Conversiones de los últimos 2 días: 0.
+- Hallazgo confirmado (dato observado): las 3,737 personas de Brazino que fallaron hoy ya habían fallado antes (100%) y ninguna ha tenido nunca un envío exitoso. El pool de fallos es fijo y se reintenta cada mañana al abrir la ventana. Con la base de Brazino agotada (81 mil con 2+ SMS), este pool es casi lo único que queda en cola. No cuesta SMS (solo se cobran los aceptados), pero ensucia la tasa de fallos y la señal de alertas.
+- Regla de liberación Jubilee/Vivento: 1 lead de jubilee-v2 liberado; vivento 0. Sin acción de reversión necesaria.
+- Reporte de la rutina matutina (cse_01PVENtykoAjZ9P1Mn84phB9): siguió el formato, solo lectura; alcance viejo (Jubilee/Vivento en borrador desde 9-nov), ROJO esperado; menciona el fallo masivo de Brazino a las 10:00 (2,899 fallidas), coherente con mi medición.
+- Pendientes de autorización de Julen (sin cambios): (a) marcar como numero_sin_ruta a quienes llevan 2+ fallos sin éxito, (b) mensaje al proveedor con desglose por red, (c) retención de Brazino (81 mil con 2+), (d) mensajes a 1xBet/Brazino para cuadrar conversiones, (e) lista nueva o Viva Casino (secret VIVACASINO_POSTBACK_TOKEN).
