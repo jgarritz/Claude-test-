@@ -1328,3 +1328,13 @@ Hallazgos del 26-oct (matutina, 10:30 CDMX): economía en rojo (8 adquisiciones 
 - Regla de liberación Jubilee/Vivento: 1 lead de jubilee-v2 liberado; vivento 0. Sin acción de reversión necesaria.
 - Reporte de la rutina matutina (cse_01PVENtykoAjZ9P1Mn84phB9): siguió el formato, solo lectura; alcance viejo (Jubilee/Vivento en borrador desde 9-nov), ROJO esperado; menciona el fallo masivo de Brazino a las 10:00 (2,899 fallidas), coherente con mi medición.
 - Pendientes de autorización de Julen (sin cambios): (a) marcar como numero_sin_ruta a quienes llevan 2+ fallos sin éxito, (b) mensaje al proveedor con desglose por red, (c) retención de Brazino (81 mil con 2+), (d) mensajes a 1xBet/Brazino para cuadrar conversiones, (e) lista nueva o Viva Casino (secret VIVACASINO_POSTBACK_TOKEN).
+
+## 2026-11-29 17:55 CDMX — Revisión de la tarde (retención final y cierre del día)
+
+- Cierre del día (hasta 17:56 CDMX): SMS aceptados 1xBet 5, Brazino 101, Platacard 7 (total 113, ≈ $3.39 MXN). Fallidos 1 / 4,350 / 1 (Brazino: el mismo pool fijo de personas que fallan desde el 27-nov). Última hora: 0 envíos. Cola 0. Envíos después de las 20:00: 0 hasta el momento de la revisión. Terceros SMS: 0. Conversiones del día: 0. Jubilee/Vivento: 0 envíos (frío pausado).
+- Retención final: 1xbet 3 y platacard-sms-whastsapp 8 leads con salientes_sms>=2 marcados pendiente_activacion=true (excluye P-JULEN-TEST; solo import_job_id no nulo).
+  - Revertir: `update campana_leads set pendiente_activacion=false where workspace_id='22222222-2222-4222-8222-222222222222' and campana_id in ('1xbet','platacard-sms-whastsapp') and salientes_sms>=2 and pendiente_activacion=true;`
+- Regla de liberación: 1 lead de vivento liberado; jubilee-v2 0. Sin acción de reversión necesaria.
+- Latencia: enlace corto 1.0–2.1 s; healthcheck 503/503/200 (intermitente conocido). 24 trabajadores sin cambios.
+- Reporte de la rutina vespertina (cse_01PVENtuQ1efbqxqAgPajMW5): siguió el formato, solo lectura; alcance viejo (Jubilee/Vivento en borrador desde 9-nov). Sus cifras de Brazino (4,350 fallidos y 101 enviados) coinciden con las mías. Sus estimaciones de economía acumulada de Jubilee/Vivento (~59,000 SMS por adquisición, ≈ −$12,700 antes del NGR) no las verifiqué.
+- Pendientes de autorización de Julen (sin cambios desde el 27-nov): numero_sin_ruta para quienes tienen 2+ fallos sin éxito, mensaje al proveedor con desglose por red, retención de Brazino (81 mil con 2+), mensajes a 1xBet/Brazino para cuadrar conversiones, lista nueva o Viva Casino (secret VIVACASINO_POSTBACK_TOKEN).
