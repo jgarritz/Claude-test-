@@ -1386,3 +1386,20 @@ Hallazgos del 26-oct (matutina, 10:30 CDMX): economía en rojo (8 adquisiciones 
 - Recordatorio programado (trig_01FtspLz7ZYNWMFa3KurLQhw): 3-dic 09:30 CDMX liberar el lote del día (1xBet 14,000 y Brazino 11,000) antes de la ventana de 10:00.
 - Riesgo asumido por el CAIO: los textos dicen "Responde BAJA" y Directo aún no reenvía las respuestas al webhook (prueba del 2-dic 12:55: 0 entrantes, 0 acuses). Mitigación pendiente: reporte diario de respuestas desde el panel de Directo y mensaje a Directo para configurar el callback.
 - Pendientes: marcar numero_sin_ruta (4,304 de Brazino), pausar Platacard, tareas programadas en la base de datos (pg_cron) para no depender de la sesión, saldo en Directo, Viva (base, textos, enlaces de Miha, ajuste de código).
+
+## 2026-12-02 13:30 CDMX — Automatización de la operación continua (órdenes del CAIO: "sí a todo")
+
+- 1xBet: a las 13:31 llevaba 6,822 SMS aceptados del primer lote de 14,000 (≈400/min), 351 fallidos. Brazino: sin envíos nuevos hoy (todos sus contactos esperan el tope de 7 días: 943 libres el 3-dic a las 10:00, 33,789 a las 18:00 y 57,677 el 4-dic a las 10:00).
+- Brazino: 3,747 leads con 2 o más fallos y ningún envío exitoso marcados con `motivo_salida='datos_incorrectos'` (el CHECK de motivo_salida no admite `numero_sin_ruta`) y `salida_en=now()`. Ya no se reintentan.
+  - Revertir: `update campana_leads set motivo_salida=null, salida_en=null where workspace_id='22222222-2222-4222-8222-222222222222' and campana_id='brazino777' and motivo_salida='datos_incorrectos' and salida_en >= '2026-12-02 19:20:00+00' and salida_en <= '2026-12-02 19:40:00+00';`
+- Platacard: `update campanas set estado='pausada' where id='platacard-sms-whastsapp'` (estado previo `activa`; su base queda retenida).
+  - Revertir: `update campanas set estado='activa' where id='platacard-sms-whastsapp';`
+- Tareas programadas en la base (pg_cron), para que la operación no dependa de la sesión:
+  - `revops-liberacion-horaria` (jobid 168), cada hora a los :30 de 09:30 a 17:30 CDMX (UTC `30 15-23 * * *`): libera hasta 1,600 leads de 1xBet y hasta 1,250 de Brazino por corrida (≈14,400 y ≈11,250 por día), solo los que ya cumplen el tope de 2 SMS en 7 días (segundo SMS más reciente con más de 7 días, margen de 10 minutos), en orden de antigüedad. Excluye P-JULEN-TEST, archivados y con motivo de salida.
+  - `revops-retencion-nocturna` (jobid 169), a las 20:05 CDMX (UTC `5 2 * * *`): retiene a quien ya recibió 2 o más SMS en los últimos 7 días en 1xBet y Brazino.
+  - Revertir: `select cron.unschedule('revops-liberacion-horaria'); select cron.unschedule('revops-retencion-nocturna');`
+  - Pausar sin borrar: `select cron.alter_job(168, active := false); select cron.alter_job(169, active := false);`
+- Se creó y se borró la tabla auxiliar `public.revops_liberaciones` con query_database (DDL fuera de las migraciones); el efecto neto es cero, pero Lovable avisó de posibles conflictos si una migración futura vuelve a usar ese nombre. No se usa.
+- Se eliminó el recordatorio de las 9:30 del 3-dic (trig_01FtspLz7ZYNWMFa3KurLQhw) porque lo reemplaza el trabajo horario.
+- Viva Casino: aprobado por el CAIO el ajuste de código de los tres postbacks (plan en `.lovable/plan.md`); Lovable lo implementa SIN publicar (umsg_01m8w3tsexf9fs6bsnpj0wm28j). El CAIO sube la base nueva a Viva; pendientes: textos, enlaces de Miha, activación.
+- Pendientes: mensaje final a Directo (callback de acuses y BAJA), reporte diario de BAJA desde el panel de Directo, saldo en Directo, vigilar los trabajos 168 y 169 en cada revisión.
