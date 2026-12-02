@@ -1363,3 +1363,15 @@ Hallazgos del 26-oct (matutina, 10:30 CDMX): economía en rojo (8 adquisiciones 
 - Regla de liberación Jubilee/Vivento: 1 lead de jubilee-v2 liberado; vivento 0. Sin acción de reversión necesaria.
 - Reporte de la rutina matutina (cse_01PVENtu4CY9xSJ3i8DsddEx): siguió el formato, solo lectura; alcance viejo (Jubilee/Vivento en borrador desde 9-nov), ROJO esperado. Su cálculo de SMS por adquisición (~28,000) mezcla 367 mil SMS desde el 23-oct con las 13 adquisiciones desde el 1-oct; con el gasto acumulado (≈ $23,100) sale cerca de 59 mil SMS por adquisición, no 28 mil. No se corrigió nada en la rutina.
 - Pendientes de autorización de Julen (sin cambios): numero_sin_ruta para quienes tienen 2+ fallos sin éxito, mensaje al proveedor con desglose por red, mensajes a 1xBet/Brazino/Platacard (monto en el postback, diferencia de clics, error del flujo de WhatsApp, pagos por conversión), campaña de Viva en borrador y ajuste de código (qualified), lista nueva.
+
+## 2026-12-02 10:45–12:30 CDMX — Revisión de la mañana y token de Viva Casino validado
+
+- Estado a las ~12:30: 2-dic Brazino 602 aceptados y 3,673 fallidos (se enviaron a parte de los 883 leads que tenían 0 o 1 SMS; el resto es el mismo pool fijo que falla); Platacard 6 aceptados; 1xBet sin envíos. Cola 0, 24 trabajadores, terceros SMS 0, Jubilee/Vivento 0 envíos (frío pausado). Enlace corto 0.6–1.5 s; healthcheck 503 en 3 de 3 (falso positivo conocido). Sin envíos después de las 20:00 en los días revisados.
+- Eventos comerciales desde el 1-dic: solo el registro de 1xBet del 1-dic 02:38 CDMX y 2 depósitos de 1 cliente ya existente de Jubilee ($300). Sin adquisiciones nuevas.
+- Viva Casino: el secret `VIVACASINO_POSTBACK_TOKEN` existía pero el sitio publicado no lo leía hasta volver a publicar. Se publicó dos veces con autorización del CAIO (despliegues `5a1eb3e5` y `24d91ff0`, sin cambios de código; la segunda tras rotar el token). Resultado: dos llamadas de prueba del CAIO el 1-dic 12:41 y 12:45 CDMX quedaron registradas como "Enlace desconocido: PRUEBA123", es decir, el receptor respondió 200 y el token funciona. Sin llamadas de Viva todavía y la campaña `vivacasino` aún no existe.
+  - Revertir las publicaciones: no aplica (sin cambios de código; el secret se puede borrar en Lovable).
+- Retención final: 1xbet 5 y platacard-sms-whastsapp 11 leads con salientes_sms>=2 marcados pendiente_activacion=true.
+  - Revertir: `update campana_leads set pendiente_activacion=false where workspace_id='22222222-2222-4222-8222-222222222222' and campana_id in ('1xbet','platacard-sms-whastsapp') and salientes_sms>=2 and pendiente_activacion=true;`
+- Regla de liberación Jubilee/Vivento: 0 liberados.
+- No releí hoy el reporte de la rutina matutina (misma rutina de solo lectura con el alcance viejo, ROJO esperado).
+- Pendientes de autorización de Julen: campaña `vivacasino` en borrador + enlace de prueba, ajuste de código para el evento `qualified` (primer depósito → aprobada, `qualified` → convertida, MXN por defecto), avisar a Miha que repita su prueba, numero_sin_ruta, mensaje al proveedor, mensajes a 1xBet/Brazino/Platacard, lista nueva.
