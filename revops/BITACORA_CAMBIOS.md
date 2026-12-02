@@ -1375,3 +1375,14 @@ Hallazgos del 26-oct (matutina, 10:30 CDMX): economía en rojo (8 adquisiciones 
 - Regla de liberación Jubilee/Vivento: 0 liberados.
 - No releí hoy el reporte de la rutina matutina (misma rutina de solo lectura con el alcance viejo, ROJO esperado).
 - Pendientes de autorización de Julen: campaña `vivacasino` en borrador + enlace de prueba, ajuste de código para el evento `qualified` (primer depósito → aprobada, `qualified` → convertida, MXN por defecto), avisar a Miha que repita su prueba, numero_sin_ruta, mensaje al proveedor, mensajes a 1xBet/Brazino/Platacard, lista nueva.
+
+## 2026-12-02 13:10 CDMX — Arranque de la operación continua (orden del CAIO: "arrancar xbet y brazino HOY", 15 días sin parar)
+
+- Contexto: meta de 50 mil SMS por día en 1xBet + Brazino (sin Platacard, Jubilee y Vivento, en hold), con tope de 2 SMS por persona en 7 días (activo) y reciclaje semanal. Se calculó que las bases alcanzan: lotes diarios de ≈14,000 contactos de 1xBet y ≈11,000 de Brazino, cada uno con 2 SMS en días seguidos. Disponibilidad por tope (a 2-dic): 1xBet 92,667 libres hoy; Brazino 56,734 libres el 3-dic y 19,597 el 4-dic.
+- Brazino: retenidos 81,117 leads con salientes_sms>=2 (para dosificar; sin lotes habría salido todo en 3 días y parado después). Siguen sin retener los ~883 con 0 o 1 SMS. Incluye el pool fijo de ≈4,300 números que no llegan (no se liberan).
+  - Revertir: `update campana_leads set pendiente_activacion=false where workspace_id='22222222-2222-4222-8222-222222222222' and campana_id='brazino777' and salientes_sms>=2 and pendiente_activacion=true;`
+- 1xBet: liberados 14,000 leads (los de último SMS más antiguo) de la retención; a las 13:11 ya salían ≈126 SMS en 3 minutos y subiendo.
+  - Revertir: `update campana_leads set pendiente_activacion=true where workspace_id='22222222-2222-4222-8222-222222222222' and campana_id='1xbet' and persona_id<>'P-JULEN-TEST' and import_job_id is not null and pendiente_activacion=false and salientes_sms>=2 and ultimo_saliente_en >= '2026-12-02 19:10:00+00';` (ajustar la hora al lote liberado).
+- Recordatorio programado (trig_01FtspLz7ZYNWMFa3KurLQhw): 3-dic 09:30 CDMX liberar el lote del día (1xBet 14,000 y Brazino 11,000) antes de la ventana de 10:00.
+- Riesgo asumido por el CAIO: los textos dicen "Responde BAJA" y Directo aún no reenvía las respuestas al webhook (prueba del 2-dic 12:55: 0 entrantes, 0 acuses). Mitigación pendiente: reporte diario de respuestas desde el panel de Directo y mensaje a Directo para configurar el callback.
+- Pendientes: marcar numero_sin_ruta (4,304 de Brazino), pausar Platacard, tareas programadas en la base de datos (pg_cron) para no depender de la sesión, saldo en Directo, Viva (base, textos, enlaces de Miha, ajuste de código).
